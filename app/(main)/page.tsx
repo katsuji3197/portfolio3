@@ -1,17 +1,14 @@
-import type { Metadata } from 'next';
 import DNAHelix from '@/components/dna-helix';
 import ScrollButton from '@/components/scroll-button';
 import ProjectsCarouselClient from '@/components/projects-carousel-client';
-import { getProjects } from '@/lib/microcms';
 import TypingText from '@/components/typing-text';
 import PrimaryButton from '@/components/primary-button';
 import ProfileCard from '../../components/profile-card';
 import ProfileTabs from '@/components/profile-tabs';
 import SectionHeader from '@/components/section-header';
+import { createPageMetadata } from '@/lib/seo';
 
-export default async function Home() {
-  const projects = await getProjects();
-
+export default function Home() {
   return (
     <div className="text-neutral-200 has-custom-scrollbar">
       <div className="min-h-[200px] md:min-h-[400px] h-screen relative flex flex-col justify-center pl-4 sm:pl-24 xl:pl-48">
@@ -97,8 +94,9 @@ export default async function Home() {
   );
 }
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'HOME - N.Motoki Portfolio 3.0',
   description:
     'NAKATSUJI Motoki のポートフォリオサイト。UIデザインとフロントエンド開発を紹介します。',
-};
+  path: '/',
+});

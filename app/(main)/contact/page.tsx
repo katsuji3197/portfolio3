@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
 import GoogleFormsAPIContactForm from '@/components/google-forms-api-contact-form';
 import Accordion from '@/components/accordion';
 import Image from 'next/image';
 import Link from 'next/link';
 import SectionHeader from '@/components/section-header';
+import { createPageMetadata } from '@/lib/seo';
 
 // SNSリンクのデータ配列
 const socialLinks = [
@@ -101,7 +101,8 @@ export default function Contact() {
   );
 }
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'Contact — N.Motoki Portfolio',
   description: 'お問い合わせページ。SNSやメールからお気軽にご連絡ください。',
-};
+  path: '/contact',
+});
