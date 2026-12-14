@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getProjectBySlug } from '@/lib/microcms';
+import { createPageMetadata } from '@/lib/seo';
 import { LOCAL_PROJECT_CONTENT } from '@/data/projects';
 import { formatYearMonth } from '@/lib/date-utils';
 import { htmlContainsMermaidBlock } from '@/lib/mermaid-blocks';
@@ -113,10 +114,11 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const project = await getProjectBySlug(id);
-  if (!project) return { title: 'Project — N.Motoki' };
+  if (!project) notFound();
 
-  return {
+  return createPageMetadata({
     title: `${project.title} — N.Motoki`,
-    description: project.description ?? project.title,
-  };
+    description: project.description?.trim() || project.title,
+    path: `/projects/${project.id}`,
+  });
 }

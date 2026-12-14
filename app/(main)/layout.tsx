@@ -8,6 +8,7 @@ import NightSky from '../../components/night-sky';
 import CustomCursor from '../../components/custom-cursor';
 import { CursorProvider } from '../../contexts/cursor-context';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { rootMetadata, siteJsonLd } from '@/lib/seo';
 
 const customFont = localFont({
   src: '../../public/font.ttf',
@@ -23,8 +24,10 @@ const notoSansJP = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
-  title: 'N.Motoki Portfolio 3.0',
-  description: 'The Third Portfolio of NAKATSUJI Motoki.',
+  ...rootMetadata,
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://folio.paon.dev'
+  ),
 };
 
 export default function RootLayout({
@@ -33,10 +36,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="jp" className="thin-dark-scrollbar">
+    <html lang="ja" className="thin-dark-scrollbar">
       <body
         className={`${customFont.variable} ${notoSansJP.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(siteJsonLd()).replace(/</g, '\\u003c'),
+          }}
+        />
         <SpeedInsights />
         <Analytics />
         <CursorProvider>

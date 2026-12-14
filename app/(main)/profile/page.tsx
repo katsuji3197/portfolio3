@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import ProfileCard from '@/components/profile-card';
 import SectionHeader from '@/components/section-header';
 import SkillsSection from '../../../components/skills-section';
@@ -6,6 +5,7 @@ import TimelineDetailed from '../../../components/timeline-detailed';
 import Accordion from '@/components/accordion';
 import PrimaryButton from '@/components/primary-button';
 import HobbySwiper from '@/components/hobby-swiper';
+import { createPageMetadata } from '@/lib/seo';
 
 export default function Profile() {
   const hobbies = [
@@ -73,7 +73,7 @@ export default function Profile() {
       {/* セクション1: プロフィールカード + 簡単な自己紹介 */}
       <section className="w-screen flex flex-col justify-center items-center px-4 sm:px-12 xl:px-48 2xl:max-w-[1500px] pt-40">
         <div className="w-full pb-8 md:pb-0">
-          <SectionHeader title="Profile" subtitle="自己紹介" />
+          <SectionHeader title="Profile" subtitle="自己紹介" level={1} />
         </div>
 
         <div className="w-full flex flex-col md:flex-row items-center justify-center gap-4 2xl:gap-10">
@@ -210,7 +210,8 @@ export default function Profile() {
   );
 }
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'Profile — N.Motoki',
   description: '中辻基希（NAKATSUJI Motoki）の経歴・スキル・活動について。',
-};
+  path: '/profile',
+});

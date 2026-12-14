@@ -103,9 +103,9 @@ export default function ProfileTabs() {
       case 'comment':
         return (
           <div className="text-xs md:text-sm w-full text-neutral-300 lg:w-[110%] text-start flex flex-col items-start leading-relaxed tracking-wider">
-            <h1 className="pb-4 font-medium text-md md:text-xl text-amber-200/80">
+            <h3 className="pb-4 font-medium text-md md:text-xl text-amber-200/80">
               コメント
-            </h1>
+            </h3>
             <p>ご覧いただきありがとうございます。</p>
             <br />
             <p>
@@ -138,15 +138,15 @@ export default function ProfileTabs() {
       case 'skills':
         return (
           <div>
-            <h1 className="pb-4 font-medium text-md md:text-xl text-amber-200/80">
+            <h3 className="pb-4 font-medium text-md md:text-xl text-amber-200/80">
               スキル
-            </h1>
+            </h3>
             <div className="flex flex-col lg:grid grid-cols-2 gap-12">
               {skillsData.map((category, categoryIndex) => (
                 <div key={categoryIndex}>
-                  <h3 className="text-md font-medium text-neutral-500 mb-3 w-[280px] border-b border-neutral-700 pb-2">
+                  <h4 className="text-md font-medium text-neutral-500 mb-3 w-[280px] border-b border-neutral-700 pb-2">
                     {category.title}
-                  </h3>
+                  </h4>
                   <div
                     className={`grid ${category.gridCols} ${category.gap} text-sm`}
                   >

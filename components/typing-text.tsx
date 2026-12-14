@@ -73,24 +73,27 @@ export default function TypingText({
   }, [normalizedLines, speedMs, startDelayMs]);
 
   return (
-    <span className={className} aria-live="polite" aria-atomic="true">
-      {displayedLines.map((text, idx) => {
-        const isLast = idx === displayedLines.length - 1;
-        const showCaret = showCursor && isTyping && isLast;
-        return (
-          <span key={idx} className="block">
-            <span
-              className={
-                showCaret
-                  ? "after:ml-0.5 after:inline-block after:w-[1ch] after:animate-pulse after:text-current after:content-['|']"
-                  : undefined
-              }
-            >
-              {text}
+    <span className={className}>
+      <span className="sr-only">{lines.join(' ')}</span>
+      <span aria-hidden="true">
+        {displayedLines.map((text, idx) => {
+          const isLast = idx === displayedLines.length - 1;
+          const showCaret = showCursor && isTyping && isLast;
+          return (
+            <span key={idx} className="block">
+              <span
+                className={
+                  showCaret
+                    ? "after:ml-0.5 after:inline-block after:w-[1ch] after:animate-pulse after:text-current after:content-['|']"
+                    : undefined
+                }
+              >
+                {text}
+              </span>
             </span>
-          </span>
-        );
-      })}
+          );
+        })}
+      </span>
     </span>
   );
 }
