@@ -1,7 +1,11 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { collectMermaidBlocks } from '@/lib/mermaid-blocks';
+import ImageLightbox, {
+  readLightboxSource,
+  type LightboxSource,
+} from '@/components/image-lightbox';
 
 type ProjectHtmlContentProps = {
   html: string;
@@ -55,17 +59,62 @@ function replaceWithDiagram(element: HTMLElement, svg: string) {
   element.replaceWith(wrapper);
 }
 
+function bindProjectImages(
+  root: HTMLElement,
+  onOpen: (img: HTMLImageElement, trigger: HTMLButtonElement) => void
+) {
+  const cleanups: Array<() => void> = [];
+
+  root.querySelectorAll('img').forEach(node => {
+    if (!(node instanceof HTMLImageElement)) return;
+    if (!node.getAttribute('src') && !node.src) return;
+    if (node.closest('a, svg, pre, .mermaid-diagram')) return;
+
+    const existing = node.closest('button');
+    if (existing && !existing.classList.contains('image-lightbox-trigger'))
+      return;
+
+    let button: HTMLButtonElement;
+    if (existing instanceof HTMLButtonElement) {
+      button = existing;
+    } else {
+      button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'image-lightbox-trigger';
+      const label = node.alt.trim() || '画像';
+      button.setAttribute('aria-label', `${label}を拡大表示`);
+      button.setAttribute('aria-haspopup', 'dialog');
+      node.replaceWith(button);
+      button.appendChild(node);
+    }
+
+    const handle = () => onOpen(node, button);
+    button.addEventListener('click', handle);
+    cleanups.push(() => button.removeEventListener('click', handle));
+  });
+
+  return () => {
+    cleanups.forEach(cleanup => cleanup());
+  };
+}
+
 export default function ProjectHtmlContent({ html }: ProjectHtmlContentProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [lightbox, setLightbox] = useState<LightboxSource | null>(null);
+  // A fresh object every render makes React assign innerHTML again and wipe
+  // the button wrappers and rendered Mermaid diagrams.
+  const markup = useMemo(() => ({ __html: html }), [html]);
 
   useEffect(() => {
     const root = containerRef.current;
     if (!root) return;
 
-    const blocks = collectMermaidBlocks(root);
-    if (blocks.length === 0) return;
-
     let cancelled = false;
+    const unbind = bindProjectImages(root, (img, trigger) => {
+      setLightbox(readLightboxSource(img, trigger));
+    });
+
+    const blocks = collectMermaidBlocks(root);
 
     const renderBlocks = async () => {
       const mermaid = await loadMermaid();
@@ -89,18 +138,24 @@ export default function ProjectHtmlContent({ html }: ProjectHtmlContentProps) {
       }
     };
 
-    void renderBlocks();
+    if (blocks.length > 0) void renderBlocks();
 
     return () => {
       cancelled = true;
+      unbind();
     };
   }, [html]);
 
   return (
-    <div
-      ref={containerRef}
-      className="prose-custom"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <>
+      <div
+        ref={containerRef}
+        className="prose-custom"
+        dangerouslySetInnerHTML={markup}
+      />
+      {lightbox ? (
+        <ImageLightbox source={lightbox} onClosed={() => setLightbox(null)} />
+      ) : null}
+    </>
   );
 }

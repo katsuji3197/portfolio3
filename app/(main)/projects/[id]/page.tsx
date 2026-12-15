@@ -5,7 +5,6 @@ import { getProjectBySlug } from '@/lib/microcms';
 import { createPageMetadata } from '@/lib/seo';
 import { LOCAL_PROJECT_CONTENT } from '@/data/projects';
 import { formatYearMonth } from '@/lib/date-utils';
-import { htmlContainsMermaidBlock } from '@/lib/mermaid-blocks';
 import { enhanceProjectBodyHtml } from '@/lib/project-content-html';
 import ProjectHtmlContent from '@/components/project-html-content';
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
@@ -81,14 +80,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {LOCAL_PROJECT_CONTENT[project.id]}
           </div>
         ) : hasApiContent ? (
-          htmlContainsMermaidBlock(contentHtml) ? (
-            <ProjectHtmlContent html={contentHtml} />
-          ) : (
-            <div
-              className="prose-custom"
-              dangerouslySetInnerHTML={{ __html: contentHtml }}
-            />
-          )
+          <ProjectHtmlContent html={contentHtml} />
         ) : (
           <div>
             <p className="text-neutral-200 leading-7">{project.description}</p>
