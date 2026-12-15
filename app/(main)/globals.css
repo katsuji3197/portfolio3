@@ -352,9 +352,28 @@ body {
   outline-offset: 3px;
 }
 
+.project-hero-trigger,
+.project-hero-trigger img {
+  cursor: zoom-in !important;
+}
+
+.project-hero-trigger {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+}
+
+.project-hero-trigger:focus-visible {
+  outline: 2px solid #d4d4d4;
+  outline-offset: 3px;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .prose-custom .image-lightbox-trigger,
-  .prose-custom .image-lightbox-trigger img {
+  .prose-custom .image-lightbox-trigger img,
+  .project-hero-trigger,
+  .project-hero-trigger img {
     cursor: zoom-in !important;
   }
 }

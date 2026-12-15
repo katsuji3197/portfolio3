@@ -96,6 +96,37 @@ export function fitImageToViewport(
   };
 }
 
+/**
+ * Visible bitmap inside an `object-fit: contain` box. The element box can be
+ * a letterboxed frame, which would squash the open animation.
+ */
+export function objectContainContentRect(
+  box: LightboxRect,
+  intrinsicWidth: number,
+  intrinsicHeight: number
+): LightboxRect {
+  if (
+    box.width < 1 ||
+    box.height < 1 ||
+    intrinsicWidth < 1 ||
+    intrinsicHeight < 1
+  ) {
+    return box;
+  }
+  const scale = Math.min(
+    box.width / intrinsicWidth,
+    box.height / intrinsicHeight
+  );
+  const width = intrinsicWidth * scale;
+  const height = intrinsicHeight * scale;
+  return {
+    left: box.left + (box.width - width) / 2,
+    top: box.top + (box.height - height) / 2,
+    width,
+    height,
+  };
+}
+
 export function flipTransform(
   source: LightboxRect,
   target: LightboxRect

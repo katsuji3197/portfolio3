@@ -5,6 +5,7 @@ import {
   clampPan,
   fitImageToViewport,
   flipTransform,
+  objectContainContentRect,
   lightboxDisplayUrl,
   lightboxPadding,
   maxZoomFor,
@@ -48,6 +49,21 @@ describe('fitImageToViewport', () => {
     expect(fitted.width).toBeCloseTo(480, 5);
     expect(fitted.height).toBeCloseTo(320, 5);
     expect(fitted.left).toBeGreaterThan(padding.paddingLeft);
+  });
+});
+
+describe('objectContainContentRect', () => {
+  it('returns the letterboxed bitmap inside a wide frame', () => {
+    const content = objectContainContentRect(
+      { top: 100, left: 16, width: 800, height: 288 },
+      1600,
+      900
+    );
+
+    expect(content.height).toBeCloseTo(288, 5);
+    expect(content.width).toBeCloseTo(288 * (1600 / 900), 5);
+    expect(content.top).toBeCloseTo(100, 5);
+    expect(content.left).toBeGreaterThan(16);
   });
 });
 

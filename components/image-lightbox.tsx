@@ -14,6 +14,7 @@ import {
   fitImageToViewport,
   flipTransform,
   lightboxDisplayUrl,
+  objectContainContentRect,
   lightboxPadding,
   LIGHTBOX_EASING,
   LIGHTBOX_MOTION_MS,
@@ -158,6 +159,18 @@ function lockBodyScroll(): () => void {
 
 function cssTransform(value: string): string {
   return !value || value === 'none' ? IDENTITY : value;
+}
+
+function measureSourceRect(img: HTMLImageElement) {
+  const box = img.getBoundingClientRect();
+  const rect = {
+    top: box.top,
+    left: box.left,
+    width: box.width,
+    height: box.height,
+  };
+  if (getComputedStyle(img).objectFit !== 'contain') return rect;
+  return objectContainContentRect(rect, img.naturalWidth, img.naturalHeight);
 }
 
 function sourceCaption(img: HTMLImageElement): HTMLElement | null {
@@ -342,7 +355,7 @@ export default function ImageLightbox({
       const current = cssTransform(getComputedStyle(frame).transform);
       frame.getAnimations().forEach(animation => animation.cancel());
       frame.style.transform = current;
-      const sourceRect = source.img.getBoundingClientRect();
+      const sourceRect = measureSourceRect(source.img);
       const target = fittedRef.current;
       const delta = target ? flipTransform(sourceRect, target) : null;
       if (target && delta && canFlip(sourceRect, delta)) {
@@ -388,7 +401,7 @@ export default function ImageLightbox({
     ).matches;
     openedAtRef.current = performance.now();
     const unlock = lockBodyScroll();
-    const sourceRect = source.img.getBoundingClientRect();
+    const sourceRect = measureSourceRect(source.img);
     setSourceHidden(source.img, true);
     const fitted = placeFrame();
 

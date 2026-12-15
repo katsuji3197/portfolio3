@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getProjectBySlug } from '@/lib/microcms';
@@ -7,6 +6,7 @@ import { LOCAL_PROJECT_CONTENT } from '@/data/projects';
 import { formatYearMonth } from '@/lib/date-utils';
 import { enhanceProjectBodyHtml } from '@/lib/project-content-html';
 import ProjectHtmlContent from '@/components/project-html-content';
+import ProjectHeroImage from '@/components/project-hero-image';
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 
 type PageProps = { params: Promise<{ id: string }> };
@@ -33,17 +33,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {formatYearMonth(project.createdAt)}
           </span>
         </div>
-        {!hasLocalContent && (
-          <div className="relative w-full h-72 bg-neutral-800 border border-neutral-600 rounded-lg overflow-hidden">
-            <Image
-              src={project.imageSrc}
-              alt={project.title}
-              fill
-              sizes="100vw"
-              className="object-contain"
-            />
-          </div>
-        )}
+        {!hasLocalContent &&
+          (project.imageSrc ? (
+            <ProjectHeroImage src={project.imageSrc} alt={project.title} />
+          ) : (
+            <div className="relative w-full h-72 bg-neutral-800 border border-neutral-600 rounded-lg overflow-hidden" />
+          ))}
         <div className="flex gap-2 flex-wrap">
           {project.tags.map(tag => (
             <span
