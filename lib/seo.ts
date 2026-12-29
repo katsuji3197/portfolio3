@@ -88,6 +88,23 @@ export function siteJsonLd() {
           'https://github.com/katsuji3197',
           'https://www.instagram.com/iamkatsuj1/',
         ],
+        knowsAbout: [
+          'UI Design',
+          'Frontend Development',
+          'Microsoft Azure',
+          'Terraform',
+          'Infrastructure as Code',
+          'OpenID Connect',
+        ],
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'Microsoft Certified: Azure Administrator Associate',
+          credentialCategory: 'certification',
+          recognizedBy: {
+            '@type': 'Organization',
+            name: 'Microsoft',
+          },
+        },
       },
       {
         '@type': 'WebSite',
