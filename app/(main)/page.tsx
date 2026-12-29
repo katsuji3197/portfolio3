@@ -84,7 +84,7 @@ export default function Home() {
           </div>
           <div className="w-full flex flex-col gap-4 md:flex-row items-start justify-between px-4 sm:px-12 xl:px-48 2xl:max-w-[1500px]">
             <ProfileCard />
-            <div className="w-full px-2 md:px-12 text-md flex flex-col gap-2 items-start text-neutral-300 tracking-wider">
+            <div className="w-full px-2 md:px-4 text-md flex flex-col gap-2 items-start text-neutral-300 tracking-wider">
               <ProfileTabs />
             </div>
           </div>
