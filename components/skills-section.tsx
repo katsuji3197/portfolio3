@@ -10,6 +10,7 @@ type Skill = {
 type SkillSet = {
   title: string;
   skills: Skill[];
+  note?: string;
 };
 
 const skillSets: SkillSet[] = [
@@ -64,6 +65,31 @@ const skillSets: SkillSet[] = [
         icon: '/icons/tailwind.svg',
       },
     ],
+  },
+  {
+    title: 'Cloud & IaC',
+    skills: [
+      {
+        name: 'Azure',
+        level: 80,
+        description:
+          'IDとガバナンス、ストレージ、コンピューティング、ネットワークの管理・監視',
+        icon: '/icons/azure.svg',
+      },
+      {
+        name: 'Terraform',
+        level: 70,
+        description: 'コードによるインフラ構築・管理（IaC）',
+        icon: '/icons/terraform.svg',
+      },
+      {
+        name: 'OIDC',
+        level: 60,
+        description: 'シークレットを使わない認証',
+        icon: '/icons/oidc.svg',
+      },
+    ],
+    note: '資格：Microsoft Certified: Azure Administrator Associate（AZ-104）',
   },
   {
     title: 'Other',
@@ -144,6 +170,9 @@ export default function SkillsSection() {
               </div>
             ))}
           </div>
+          {set.note && (
+            <p className="text-xs text-neutral-500 tracking-wide">{set.note}</p>
+          )}
         </div>
       ))}
     </div>

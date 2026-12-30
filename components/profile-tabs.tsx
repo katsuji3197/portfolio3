@@ -80,6 +80,8 @@ export default function ProfileTabs() {
         { name: 'GitHub', icon: '/icons/github.svg', alt: 'GitHub' },
         { name: 'Next.js', icon: '/icons/nextjs.svg', alt: 'Next.js' },
         { name: 'Vercel', icon: '/icons/vercel.svg', alt: 'Vercel' },
+        { name: 'Azure', icon: '/icons/azure.svg', alt: 'Azure' },
+        { name: 'Terraform', icon: '/icons/terraform.svg', alt: 'Terraform' },
         { name: 'Tailwind', icon: '/icons/tailwind.svg', alt: 'Tailwind' },
       ],
       gridCols: 'grid-cols-2',
@@ -141,7 +143,7 @@ export default function ProfileTabs() {
             <h3 className="pb-4 font-medium text-md md:text-xl text-amber-200/80">
               スキル
             </h3>
-            <div className="flex flex-col lg:grid grid-cols-2 gap-12">
+            <div className="flex flex-col lg:grid grid-cols-2 gap-8">
               {skillsData.map((category, categoryIndex) => (
                 <div key={categoryIndex}>
                   <h4 className="text-md font-medium text-neutral-500 mb-3 w-[280px] border-b border-neutral-700 pb-2">
@@ -151,13 +153,16 @@ export default function ProfileTabs() {
                     className={`grid ${category.gridCols} ${category.gap} text-sm`}
                   >
                     {category.items.map((item, itemIndex) => (
-                      <div key={itemIndex} className="flex items-center gap-2">
+                      <div
+                        key={itemIndex}
+                        className="flex items-center gap-2 whitespace-nowrap"
+                      >
                         <Image
                           src={item.icon}
                           alt={item.alt}
                           width={20}
                           height={20}
-                          className="opacity-70"
+                          className="opacity-70 shrink-0"
                         />
                         <span className="text-sm lg:text-base">
                           {item.name}
@@ -226,7 +231,7 @@ export default function ProfileTabs() {
       </div>
 
       {/* タブコンテンツ */}
-      <div className="min-h-[500px] sm:min-h-[400px] md:min-h-[500px] px-4 md:px-12">
+      <div className="min-h-[500px] sm:min-h-[400px] md:min-h-[500px] px-4">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
