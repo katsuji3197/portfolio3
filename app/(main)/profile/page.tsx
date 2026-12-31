@@ -5,6 +5,7 @@ import TimelineDetailed from '../../../components/timeline-detailed';
 import Accordion from '@/components/accordion';
 import PrimaryButton from '@/components/primary-button';
 import HobbySwiper from '@/components/hobby-swiper';
+import ContactSection from '@/components/contact-section';
 import { createPageMetadata } from '@/lib/seo';
 
 export default function Profile() {
@@ -206,6 +207,8 @@ export default function Profile() {
           </div>
         </div>
       </section>
+
+      <ContactSection />
     </div>
   );
 }

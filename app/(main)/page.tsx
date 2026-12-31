@@ -6,6 +6,7 @@ import PrimaryButton from '@/components/primary-button';
 import ProfileCard from '../../components/profile-card';
 import ProfileTabs from '@/components/profile-tabs';
 import SectionHeader from '@/components/section-header';
+import ContactSection from '@/components/contact-section';
 import { createPageMetadata } from '@/lib/seo';
 
 export default function Home() {
@@ -90,6 +91,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ContactSection />
     </div>
   );
 }
