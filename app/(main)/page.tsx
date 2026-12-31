@@ -6,7 +6,7 @@ import PrimaryButton from '@/components/primary-button';
 import ProfileCard from '../../components/profile-card';
 import ProfileTabs from '@/components/profile-tabs';
 import SectionHeader from '@/components/section-header';
-import GoogleFormsAPIContactForm from '@/components/google-forms-api-contact-form';
+import ContactSection from '@/components/contact-section';
 import { createPageMetadata } from '@/lib/seo';
 
 export default function Home() {
@@ -92,12 +92,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full bg-neutral-900/10 backdrop-blur-xs border-t-[1px] border-neutral-500 py-16 md:py-24">
-        <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-10 px-4 sm:px-24 xl:px-48">
-          <SectionHeader title="Contact" subtitle="お問い合わせ" />
-          <GoogleFormsAPIContactForm />
-        </div>
-      </section>
+      <ContactSection />
     </div>
   );
 }
