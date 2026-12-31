@@ -27,6 +27,11 @@ export default function Header({
   links = [
     { href: '/', label: 'TOP', subLabel: 'このサイトのトップへ' },
     { href: '/projects', label: 'Projects', subLabel: '制作実績' },
+    {
+      href: '/projects/portfolio3',
+      label: 'About',
+      subLabel: 'このサイトについて',
+    },
     { href: '/profile', label: 'Profile', subLabel: '私について' },
     { href: '/contact', label: 'Contact', subLabel: 'お問い合わせ' },
   ],
@@ -424,7 +429,7 @@ export default function Header({
             </button>
           </div>
           {/* ドロアコンテンツ */}
-          <nav className="flex-1 p-4 ">
+          <nav className="flex-1 overflow-y-auto p-4">
             <div className="space-y-1 border-t border-neutral-500 pt-4">
               {links.map((link, index) => {
                 const isCurrentPage = pathname === link.href;

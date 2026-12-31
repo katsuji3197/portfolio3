@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 interface FormData {
   name: string;
@@ -59,6 +59,7 @@ const formFields: FormField[] = [
 ];
 
 export default function GoogleFormsAPIContactForm() {
+  const formId = useId();
   const [formData, setFormData] = useState<FormData>({
     name: '',
     organization: '',
@@ -150,6 +151,7 @@ export default function GoogleFormsAPIContactForm() {
   };
 
   const renderField = (field: FormField) => {
+    const fieldDomId = `${formId}-${field.id}`;
     const baseClassName = `w-full px-4 py-3 bg-neutral-900/10 border-[1px] rounded-md inner-shadow text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-transparent backdrop-blur-xs transition-all ${
       errors[field.id] ? 'border-red-500' : 'border-neutral-700'
     }`;
@@ -157,7 +159,7 @@ export default function GoogleFormsAPIContactForm() {
     return (
       <div key={field.id}>
         <label
-          htmlFor={field.id}
+          htmlFor={fieldDomId}
           className="flex gap-2 items-center text-sm font-medium text-neutral-300 mb-2"
         >
           {field.label}
@@ -173,7 +175,7 @@ export default function GoogleFormsAPIContactForm() {
         </label>
         {field.type === 'textarea' ? (
           <textarea
-            id={field.id}
+            id={fieldDomId}
             name={field.id}
             value={formData[field.id]}
             onChange={handleChange}
@@ -184,7 +186,7 @@ export default function GoogleFormsAPIContactForm() {
         ) : (
           <input
             type={field.type}
-            id={field.id}
+            id={fieldDomId}
             name={field.id}
             value={formData[field.id]}
             onChange={handleChange}
